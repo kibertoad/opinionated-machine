@@ -16,36 +16,40 @@ export abstract class AbstractTestContextFactory<
   ExternalDependencies,
   Config extends object,
 > {
-  public diContainer: AwilixContainer<Dependencies>
-  private readonly externalDependencies: ExternalDependencies
   protected configDependencyId = 'config' // override in subclass if different
+
+  private readonly externalDependencies: ExternalDependencies
   private readonly allModules: readonly AbstractModule<unknown>[]
 
   constructor(
     externalDependencies: ExternalDependencies,
     allModules: readonly AbstractModule<unknown>[],
-    diContainer?: AwilixContainer<Dependencies>,
   ) {
     this.externalDependencies = externalDependencies
     this.allModules = allModules
-    this.diContainer =
-      diContainer ??
-      createContainer<Dependencies>({
-        injectionMode: 'PROXY',
-      })
-  }
-
-  resetExternalDependencies() {
-    // Override if necessary
   }
 
   abstract resolveBaseAppConfig(): Config
 
+  protected createTestContainer(): AwilixContainer<Dependencies> {
+    return createContainer<Dependencies>({
+      injectionMode: 'PROXY',
+    })
+  }
+
+  protected resolveExternalDependencies(
+    _diContainer: AwilixContainer<Dependencies>,
+  ): ExternalDependencies {
+    return this.externalDependencies
+  }
+
   async createTestContext(
     params: CreateTestContextParams<Dependencies, Config> = {},
   ): Promise<DIContext<Dependencies, Config, ExternalDependencies>> {
+    const diContainer = this.createTestContainer()
+
     const context = new DIContext<Dependencies, Config, ExternalDependencies>(
-      this.diContainer,
+      diContainer,
       params.diOptions ?? {},
       this.resolveBaseAppConfig(),
     )
@@ -59,7 +63,7 @@ export abstract class AbstractTestContextFactory<
         secondaryModules: params.secondaryModules,
         configDependencyId: this.configDependencyId,
       },
-      this.externalDependencies,
+      this.resolveExternalDependencies(diContainer),
       false,
     )
 
