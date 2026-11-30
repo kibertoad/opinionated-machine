@@ -6,8 +6,7 @@ import type { InjectOptions } from 'fastify'
  *
  * Derived from Fastify's own inject options instead of being hand-listed, so it
  * tracks whatever the installed Fastify supports and never needs to be redefined
- * downstream. Note that Fastify's `HTTPMethods` is wider than this - it also
- * covers `SEARCH`, `QUERY` and the WebDAV verbs, which `inject()` does not take.
+ * downstream.
  */
 export type SSEInjectMethod = NonNullable<InjectOptions['method']>
 

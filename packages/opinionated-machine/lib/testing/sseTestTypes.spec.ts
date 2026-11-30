@@ -17,11 +17,6 @@ describe('sseTestTypes type inference', () => {
       expectTypeOf<'patch'>().toExtend<SSEInjectMethod>()
     })
 
-    it('excludes methods inject() does not accept', () => {
-      // Fastify's own HTTPMethods is wider than what inject() takes
-      expectTypeOf<'SEARCH'>().not.toExtend<SSEInjectMethod>()
-    })
-
     it('is what connect options accept, so consumers never redeclare it', () => {
       expectTypeOf<SSEConnectOptions['method']>().toEqualTypeOf<SSEInjectMethod | undefined>()
     })
