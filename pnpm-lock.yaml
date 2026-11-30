@@ -283,8 +283,8 @@ importers:
   packages/opinionated-machine:
     dependencies:
       '@fastify/sse':
-        specifier: ^0.6.1
-        version: 0.6.1(fastify@5.12.7)
+        specifier: ^0.6.2
+        version: 0.6.2(fastify@5.12.7)
       '@opinionated-machine/sse-parser':
         specifier: workspace:*
         version: link:../sse-parser
@@ -309,7 +309,7 @@ importers:
         version: 3.1.1
       '@lokalise/fastify-api-contracts':
         specifier: ^8.0.1
-        version: 8.0.1(@fastify/sse@0.6.1(fastify@5.12.7))(@lokalise/api-contracts@9.0.1(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.7)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.7)(zod@4.6.7)
+        version: 8.0.1(@fastify/sse@0.6.2(fastify@5.12.7))(@lokalise/api-contracts@9.0.1(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.7)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.7)(zod@4.6.7)
       '@lokalise/node-core':
         specifier: ^14.12.0
         version: 14.12.0(zod@4.6.7)
@@ -611,8 +611,8 @@ packages:
   '@fastify/proxy-addr@5.1.0':
     resolution: {integrity: sha512-INS+6gh91cLUjB+PVHfu1UqcB76Sqtpyp7bnL+FYojhjygvOPA9ctiD/JDKsyD9Xgu4hUhCSJBPig/w7duNajw==}
 
-  '@fastify/sse@0.6.1':
-    resolution: {integrity: sha512-Q1n2JBE1yQTDg9u3/mI2WraMs5vqmDLsI7cfkHJv3OYjRm1ST/zaMtbGK9OcBdHLlkTVMW0XCQMDmxG/nyb0OA==}
+  '@fastify/sse@0.6.2':
+    resolution: {integrity: sha512-lcCBlPt++CBRG6/9F1cLH439dgoN9DKxMsaIvC0D5/TEvom7uoCfbJMAzOA1qJ4QmDxIFOvdfSFsPxeihUkLmQ==}
     engines: {node: '>=20.20.2'}
     peerDependencies:
       fastify: ^5.x
@@ -1827,7 +1827,7 @@ snapshots:
       '@fastify/forwarded': 3.0.2
       ipaddr.js: 2.5.0
 
-  '@fastify/sse@0.6.1(fastify@5.12.7)':
+  '@fastify/sse@0.6.2(fastify@5.12.7)':
     dependencies:
       '@fastify/error': 4.2.0
       fastify: 5.12.7
@@ -1862,7 +1862,7 @@ snapshots:
 
   '@lokalise/biome-config@3.1.1': {}
 
-  '@lokalise/fastify-api-contracts@8.0.1(@fastify/sse@0.6.1(fastify@5.12.7))(@lokalise/api-contracts@9.0.1(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.7)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.7)(zod@4.6.7)':
+  '@lokalise/fastify-api-contracts@8.0.1(@fastify/sse@0.6.2(fastify@5.12.7))(@lokalise/api-contracts@9.0.1(zod@4.6.7))(@lokalise/node-core@14.12.0(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.7)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.7)(zod@4.6.7)':
     dependencies:
       '@lokalise/api-contracts': 9.0.1(zod@4.6.7)
       '@lokalise/node-core': 14.12.0(zod@4.6.7)
@@ -1872,7 +1872,7 @@ snapshots:
       negotiator: 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      '@fastify/sse': 0.6.1(fastify@5.12.7)
+      '@fastify/sse': 0.6.2(fastify@5.12.7)
 
   '@lokalise/node-core@14.12.0(zod@4.6.7)':
     dependencies:
