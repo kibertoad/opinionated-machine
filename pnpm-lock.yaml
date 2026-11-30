@@ -326,11 +326,11 @@ importers:
         specifier: ^4.1.11
         version: 4.1.11(vitest@4.1.11)
       awilix:
-        specifier: ^13.0.7
-        version: 13.0.7
+        specifier: ^14.0.0
+        version: 14.0.0
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@13.0.7)
+        version: 7.2.0(awilix@14.0.0)
       fastify:
         specifier: ^5.12.7
         version: 5.12.7
@@ -923,8 +923,8 @@ packages:
     peerDependencies:
       awilix: '>=9.0.0'
 
-  awilix@13.0.7:
-    resolution: {integrity: sha512-M7B1oVIyWrkY7RmQgczsdqpCI+j0+t0UjL5h1G/qqr4fRFo+zxI5E/0QUuOc5zdPg740BpUv4V+QSXNNBQlonQ==}
+  awilix@14.0.0:
+    resolution: {integrity: sha512-YoTSDD1k/GpyD0V9qt3IYAwXS0QM/GO5qdEBi/bZEys3LBR2hjSon8G/TseFrfA1vvDDa6VBqHNCo7hiPnKvOQ==}
     engines: {node: '>=20.0.0'}
 
   balanced-match@4.0.4:
@@ -2096,11 +2096,11 @@ snapshots:
       '@fastify/error': 4.2.0
       fastq: 1.20.3
 
-  awilix-manager@7.2.0(awilix@13.0.7):
+  awilix-manager@7.2.0(awilix@14.0.0):
     dependencies:
-      awilix: 13.0.7
+      awilix: 14.0.0
 
-  awilix@13.0.7:
+  awilix@14.0.0:
     dependencies:
       fast-glob: 3.3.3
 
