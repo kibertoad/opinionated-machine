@@ -54,20 +54,25 @@ export abstract class AbstractTestContextFactory<
       this.resolveBaseAppConfig(),
     )
 
-    const modules = params.modules ?? this.allModules
-    context.registerDependencies(
-      {
-        dependencyOverrides: params.dependencyOverrides,
-        configOverrides: params.configOverrides,
-        modules,
-        secondaryModules: params.secondaryModules,
-        configDependencyId: this.configDependencyId,
-      },
-      this.resolveExternalDependencies(diContainer),
-      false,
-    )
+    try {
+      context.registerDependencies(
+        {
+          dependencyOverrides: params.dependencyOverrides,
+          configOverrides: params.configOverrides,
+          modules: params.modules ?? this.allModules,
+          secondaryModules: params.secondaryModules,
+          configDependencyId: this.configDependencyId,
+        },
+        this.resolveExternalDependencies(diContainer),
+        false,
+      )
 
-    await context.init()
+      await context.init()
+    } catch (err) {
+      // The caller never gets this context, so dispose it here to stop anything already started
+      await context.destroy().catch(() => undefined)
+      throw err
+    }
 
     return context
   }

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { DIContext } from '../lib/DIContext.js'
 import { ContainerBoundTestContextFactory } from './ContainerBoundTestContextFactory.js'
 import { testContextFactory } from './ExampleTestContextFactory.js'
 import { TestMessageQueueConsumer, TestModule } from './TestModule.js'
@@ -32,10 +33,12 @@ describe('TestContext', () => {
       diOptions: { messageQueueConsumersEnabled: [TestMessageQueueConsumer.QUEUE_ID] },
     })
 
-    expect(secondContext.diContainer).not.toBe(firstContext.diContainer)
-    expect(secondContext.diContainer.cradle.messageQueueConsumer.isStarted).toBe(true)
-
-    await secondContext.destroy()
+    try {
+      expect(secondContext.diContainer).not.toBe(firstContext.diContainer)
+      expect(secondContext.diContainer.cradle.messageQueueConsumer.isStarted).toBe(true)
+    } finally {
+      await secondContext.destroy()
+    }
   })
 
   it('gives each test context external dependencies built for its container', async () => {
@@ -45,9 +48,27 @@ describe('TestContext', () => {
     await firstContext.destroy()
     const secondContext = await factory.createTestContext()
 
-    expect(factory.containers).toEqual([firstContext.diContainer, secondContext.diContainer])
+    try {
+      expect(factory.containers).toHaveLength(2)
+      expect(factory.containers[0]).toBe(firstContext.diContainer)
+      expect(factory.containers[1]).toBe(secondContext.diContainer)
+    } finally {
+      await secondContext.destroy()
+    }
+  })
 
-    await secondContext.destroy()
+  it('destroys the test context when it fails to initialize', async () => {
+    const initError = new Error('init failed')
+    const initSpy = vi.spyOn(DIContext.prototype, 'init').mockRejectedValueOnce(initError)
+    const destroySpy = vi.spyOn(DIContext.prototype, 'destroy')
+
+    try {
+      await expect(testContextFactory.createTestContext()).rejects.toBe(initError)
+      expect(destroySpy).toHaveBeenCalledOnce()
+    } finally {
+      initSpy.mockRestore()
+      destroySpy.mockRestore()
+    }
   })
 
   it('does not resolve private dependency from a secondary module', async () => {
