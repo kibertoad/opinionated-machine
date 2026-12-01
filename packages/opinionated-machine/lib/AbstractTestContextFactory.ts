@@ -16,54 +16,63 @@ export abstract class AbstractTestContextFactory<
   ExternalDependencies,
   Config extends object,
 > {
-  public diContainer: AwilixContainer<Dependencies>
-  private readonly externalDependencies: ExternalDependencies
   protected configDependencyId = 'config' // override in subclass if different
+
+  private readonly externalDependencies: ExternalDependencies
   private readonly allModules: readonly AbstractModule<unknown>[]
 
   constructor(
     externalDependencies: ExternalDependencies,
     allModules: readonly AbstractModule<unknown>[],
-    diContainer?: AwilixContainer<Dependencies>,
   ) {
     this.externalDependencies = externalDependencies
     this.allModules = allModules
-    this.diContainer =
-      diContainer ??
-      createContainer<Dependencies>({
-        injectionMode: 'PROXY',
-      })
-  }
-
-  resetExternalDependencies() {
-    // Override if necessary
   }
 
   abstract resolveBaseAppConfig(): Config
 
+  protected createTestContainer(): AwilixContainer<Dependencies> {
+    return createContainer<Dependencies>({
+      injectionMode: 'PROXY',
+    })
+  }
+
+  protected resolveExternalDependencies(
+    _diContainer: AwilixContainer<Dependencies>,
+  ): ExternalDependencies {
+    return this.externalDependencies
+  }
+
   async createTestContext(
     params: CreateTestContextParams<Dependencies, Config> = {},
   ): Promise<DIContext<Dependencies, Config, ExternalDependencies>> {
+    const diContainer = this.createTestContainer()
+
     const context = new DIContext<Dependencies, Config, ExternalDependencies>(
-      this.diContainer,
+      diContainer,
       params.diOptions ?? {},
       this.resolveBaseAppConfig(),
     )
 
-    const modules = params.modules ?? this.allModules
-    context.registerDependencies(
-      {
-        dependencyOverrides: params.dependencyOverrides,
-        configOverrides: params.configOverrides,
-        modules,
-        secondaryModules: params.secondaryModules,
-        configDependencyId: this.configDependencyId,
-      },
-      this.externalDependencies,
-      false,
-    )
+    try {
+      context.registerDependencies(
+        {
+          dependencyOverrides: params.dependencyOverrides,
+          configOverrides: params.configOverrides,
+          modules: params.modules ?? this.allModules,
+          secondaryModules: params.secondaryModules,
+          configDependencyId: this.configDependencyId,
+        },
+        this.resolveExternalDependencies(diContainer),
+        false,
+      )
 
-    await context.init()
+      await context.init()
+    } catch (err) {
+      // The caller never gets this context, so dispose it here to stop anything already started
+      await context.destroy().catch(() => undefined)
+      throw err
+    }
 
     return context
   }

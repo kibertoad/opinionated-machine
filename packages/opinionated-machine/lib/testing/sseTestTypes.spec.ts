@@ -15,11 +15,15 @@ describe('sseTestTypes type inference', () => {
       expectTypeOf<'post'>().toExtend<SSEInjectMethod>()
       expectTypeOf<'put'>().toExtend<SSEInjectMethod>()
       expectTypeOf<'patch'>().toExtend<SSEInjectMethod>()
+      expectTypeOf<'QUERY'>().toExtend<SSEInjectMethod>()
+      expectTypeOf<'query'>().toExtend<SSEInjectMethod>()
     })
 
-    it('excludes methods inject() does not accept', () => {
-      // Fastify's own HTTPMethods is wider than what inject() takes
-      expectTypeOf<'SEARCH'>().not.toExtend<SSEInjectMethod>()
+    it('accepts any other verb, as inject() does since light-my-request 6.8', () => {
+      // light-my-request widens its method union with `string & {}`, keeping autocomplete for known verbs
+      expectTypeOf<'SEARCH'>().toExtend<SSEInjectMethod>()
+      expectTypeOf<'PROPFIND'>().toExtend<SSEInjectMethod>()
+      expectTypeOf<string>().toExtend<SSEInjectMethod>()
     })
 
     it('is what connect options accept, so consumers never redeclare it', () => {
