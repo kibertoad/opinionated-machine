@@ -64,7 +64,7 @@ describe('SSERoomEventPublisher', () => {
       roomManager.join('conn-1', ROOM)
 
       expect(() => publisher.publish(ROOM, THING_UPDATED, MALFORMED_PAYLOAD)).toThrow(
-        expect.objectContaining({ errorCode: 'SSE_EVENT_VALIDATION_FAILED' }),
+        expect.objectContaining({ code: 'SSE_EVENT_VALIDATION_FAILED' }),
       )
       expect(sendEvent).not.toHaveBeenCalled()
       expect(error).not.toHaveBeenCalled()
@@ -142,7 +142,7 @@ describe('SSERoomEventPublisher', () => {
       const outcome = publisher.safePublish(ROOM, THING_UPDATED, MALFORMED_PAYLOAD)
 
       expect(outcome.error).toMatchObject({
-        errorCode: 'SSE_EVENT_VALIDATION_FAILED',
+        code: 'SSE_EVENT_VALIDATION_FAILED',
         details: { room: ROOM, event: 'thing.updated' },
       })
       expect(outcome.result).toBeUndefined()

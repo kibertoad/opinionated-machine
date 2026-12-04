@@ -1,6 +1,6 @@
 /**
  * Minimal logger interface for SSE route error handling.
- * Compatible with CommonLogger from @lokalise/node-core and pino loggers.
+ * Compatible with CommonLogger from @lokalise/observability and pino loggers.
  */
 export type SSELogger = {
   error: (obj: Record<string, unknown>, msg: string) => void
