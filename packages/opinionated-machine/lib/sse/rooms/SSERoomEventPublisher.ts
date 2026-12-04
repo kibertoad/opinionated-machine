@@ -1,4 +1,5 @@
-import { type Either, InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { z } from 'zod'
 import type { SSEEventDefinition } from '../defineEvent.js'
 import type { SSELogger } from '../sseTypes.js'
@@ -40,15 +41,17 @@ export type SSERoomEventPublishOptions = RoomBroadcastOptions & {
   metadata?: Record<string, unknown>
 }
 
+type SSEEventValidationError = InternalError<{ room: string; event: string }>
+
 /** The same error either way, so a caller switching between the two methods sees one shape. */
 const validationError = (
   room: string | string[],
   event: string,
   error: z.ZodError,
-): InternalError =>
-  new InternalError({
+): SSEEventValidationError =>
+  InternalError.create({
+    code: 'SSE_EVENT_VALIDATION_FAILED',
     message: `SSE event validation failed for event "${event}": ${error.message}`,
-    errorCode: 'SSE_EVENT_VALIDATION_FAILED',
     details: { room: Array.isArray(room) ? room.join(',') : room, event },
   })
 
@@ -154,7 +157,7 @@ export class SSERoomEventPublisher {
     data: z.input<T>,
     context?: SSELogContext,
     options?: SSERoomEventPublishOptions,
-  ): Either<InternalError, true> {
+  ): Either<SSEEventValidationError, true> {
     const validation = event.schema.safeParse(data)
 
     if (!validation.success) {
