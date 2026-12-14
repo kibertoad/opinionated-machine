@@ -289,8 +289,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/universal-ts-utils':
-        specifier: ^4.12.0
-        version: 4.12.0
+        specifier: ^4.13.0
+        version: 4.13.0
       '@opinionated-machine/sse-parser':
         specifier: workspace:*
         version: link:../sse-parser
@@ -673,8 +673,8 @@ packages:
   '@lokalise/tsconfig@3.1.0':
     resolution: {integrity: sha512-ynvdBlAYEV77EpBImC0XHnTgkwX8eQhYbGmz6NimlIBkF9SHaVKEuK58dyV4ADxxhXyYEPmnDzAqlDB9IAEf1w==}
 
-  '@lokalise/universal-ts-utils@4.12.0':
-    resolution: {integrity: sha512-i2zyMqcug02iuDtuVeFBokZ6S3nFTjM6Nkuisczaxg/CL/O7c2Nl9kZ23jJOkd5xazcLEr5hpIAo2fbSJZM9ew==}
+  '@lokalise/universal-ts-utils@4.13.0':
+    resolution: {integrity: sha512-V/edBj28PZXKBtYR1cUgEItjf32dbHP2gKLk1yhHyWMQ8DAxJDvJbT3CRJf0+UnZlnNlXbiam1lhuwYVMkUQYg==}
 
   '@manypkg/find-root@3.1.0':
     resolution: {integrity: sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA==}
@@ -1879,7 +1879,7 @@ snapshots:
 
   '@lokalise/tsconfig@3.1.0': {}
 
-  '@lokalise/universal-ts-utils@4.12.0': {}
+  '@lokalise/universal-ts-utils@4.13.0': {}
 
   '@manypkg/find-root@3.1.0':
     dependencies:
