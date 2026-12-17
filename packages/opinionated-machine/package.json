@@ -31,7 +31,7 @@
     },
     "dependencies": {
         "@fastify/sse": "^0.6.3",
-        "@lokalise/errors": "^2.2.0",
+        "@lokalise/errors": "^2.3.0",
         "@lokalise/universal-ts-utils": "^4.13.0",
         "@opinionated-machine/sse-parser": "workspace:*",
         "fast-querystring": "^1.1.2",
