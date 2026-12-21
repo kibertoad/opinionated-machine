@@ -476,7 +476,7 @@ describe('opinionated-machine', () => {
         {
           // registered first, so a shared priority would start its stop alongside the consumer close
           processor: asPgBossProcessorClass(createDeferredClass('processor', events, undefined), {
-            queueName: 'processor',
+            queueId: 'processor',
             diOptions,
           }),
           consumer: asMessageQueueHandlerClass(createDeferredClass('consumer', events, consumer), {

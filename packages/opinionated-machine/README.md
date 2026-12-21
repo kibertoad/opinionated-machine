@@ -23,6 +23,7 @@ Very opinionated DI framework for fastify, built on top of awilix
     - [`asMessageQueueHandlerClass`](#asmessagequeuehandlerclasstype-mqoptions-opts)
   - [Background Job Resolvers](#background-job-resolvers)
     - [`asEnqueuedJobWorkerClass`](#asenqueuedjobworkerclasstype-workeroptions-opts)
+    - [`asPgBossQueueManagerFunction`](#aspgbossqueuemanagerfunctionfn-dioptions-opts)
     - [`asPgBossProcessorClass`](#aspgbossprocessorclasstype-processoroptions-opts)
     - [`asPeriodicJobClass`](#asperiodicjobclasstype-workeroptions-opts)
     - [`asJobQueueClass`](#asjobqueueclasstype-queueoptions-opts)
@@ -727,12 +728,23 @@ jobWorker: asEnqueuedJobWorkerClass(JobWorker, {
 })
 ```
 
-#### `asPgBossProcessorClass(Type, processorOptions, opts?)`
-For pg-boss job processor classes. Similar to `asEnqueuedJobWorkerClass` but uses `start`/`stop` lifecycle methods, initializes after pgBoss (priority 20) and starts processors one after another. Processors stop one after another at `asyncDisposePriority` 12, after message queue consumers (10) have closed and before enqueued job workers (15).
+#### `asPgBossQueueManagerFunction(fn, diOptions, opts?)`
+For pg-boss queue manager factory functions following `pg-boss-jobs-common` conventions. Marks the dependency as **public**. Calls `start` at `asyncInitPriority` 10, before the processors, and `dispose` at `asyncDisposePriority` 20, after them. It is enabled when any job queue (`jobQueuesEnabled`) or any enqueued job worker (`enqueuedJobWorkersEnabled`) is enabled, since processors run on the manager's pg-boss instance (see `isPgBossQueueManagerEnabled`).
 
 ```ts
-enrichUserPresenceJob: asPgBossProcessorClass(EnrichUserPresenceJob, {
-    queueName: EnrichUserPresenceJob.QUEUE_ID,
+queueManager: asPgBossQueueManagerFunction(
+    ({ logger, errorReporter }) =>
+        new PgBossQueueManager(supportedQueues, { isTest, ownerName, pgBossOptions }, { logger, errorReporter }),
+    diOptions,
+)
+```
+
+#### `asPgBossProcessorClass(Type, processorOptions, opts?)`
+For pg-boss job processor classes following `pg-boss-jobs-common` conventions. Similar to `asEnqueuedJobWorkerClass` but starts after the queue manager (`asyncInitPriority` 20) and starts processors one after another. Respects `enqueuedJobWorkersEnabled` for its `queueId`. Processors are disposed one after another at `asyncDisposePriority` 12, after message queue consumers (10) have closed and before enqueued job workers (15) and the queue manager (20).
+
+```ts
+sendEmailProcessor: asPgBossProcessorClass(SendEmailProcessor, {
+    queueId: 'send-email',
     diOptions,
 })
 ```
