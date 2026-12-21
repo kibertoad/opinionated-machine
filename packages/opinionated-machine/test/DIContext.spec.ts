@@ -9,6 +9,7 @@ import {
   asEnqueuedJobWorkerClass,
   asMessageQueueHandlerClass,
   asPgBossProcessorClass,
+  asPgBossQueueManagerFunction,
 } from '../lib/resolverFunctions.js'
 import { TestController } from './TestController.js'
 import {
@@ -88,8 +89,18 @@ function createDeferredClass(name: string, events: Events, deferred: Deferred | 
     async dispose() {
       await this.close()
     }
-    async stop() {
-      await this.close()
+  }
+}
+
+function createRecordingClass(name: string, events: Events) {
+  return class {
+    start() {
+      events.push(`${name}:init`)
+      return Promise.resolve()
+    }
+    dispose() {
+      events.push(`${name}:dispose`)
+      return Promise.resolve()
     }
   }
 }
@@ -474,7 +485,7 @@ describe('opinionated-machine', () => {
       }
       const context = createLifecycleContext(
         {
-          // registered first, so a shared priority would start its stop alongside the consumer close
+          // registered first, so a shared priority would start its dispose alongside the consumer close
           processor: asPgBossProcessorClass(createDeferredClass('processor', events, undefined), {
             queueId: 'processor',
             diOptions,
@@ -495,6 +506,34 @@ describe('opinionated-machine', () => {
       consumer.resolve()
       await destroyed
       expect(events).toEqual(['consumer:start', 'consumer:end', 'processor:start', 'processor:end'])
+    })
+
+    it('starts the pg-boss queue manager before its processors and disposes it after them', async () => {
+      const events: Events = []
+      // workers only, as on an instance that processes jobs but does not schedule them
+      const diOptions = { enqueuedJobWorkersEnabled: ['processor'] }
+      const QueueManager = createRecordingClass('queueManager', events)
+      const context = createLifecycleContext(
+        {
+          // registered first, so only the priorities put the queue manager ahead
+          processor: asPgBossProcessorClass(createRecordingClass('processor', events), {
+            queueId: 'processor',
+            diOptions,
+          }),
+          queueManager: asPgBossQueueManagerFunction(() => new QueueManager(), diOptions),
+        },
+        diOptions,
+      )
+
+      await context.init()
+      await context.destroy()
+
+      expect(events).toEqual([
+        'queueManager:init',
+        'processor:init',
+        'processor:dispose',
+        'queueManager:dispose',
+      ])
     })
 
     it('caps concurrent disposes with maxDisposeConcurrency', async () => {
