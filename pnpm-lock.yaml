@@ -284,7 +284,7 @@ importers:
     dependencies:
       '@fastify/sse':
         specifier: ^0.6.4
-        version: 0.6.4(fastify@5.12.9)
+        version: 0.6.4(fastify@5.12.10)
       '@lokalise/errors':
         specifier: ^2.3.0
         version: 2.3.0(zod@4.6.7)
@@ -315,7 +315,7 @@ importers:
         version: 3.1.1
       '@lokalise/fastify-api-contracts':
         specifier: ^9.0.0
-        version: 9.0.0(@fastify/sse@0.6.4(fastify@5.12.9))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.9)(zod@4.6.7)
+        version: 9.0.0(@fastify/sse@0.6.4(fastify@5.12.10))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.10)(zod@4.6.7)
       '@lokalise/tsconfig':
         specifier: ^3.1.0
         version: 3.1.0
@@ -335,11 +335,11 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0(awilix@14.0.2)
       fastify:
-        specifier: ^5.12.9
-        version: 5.12.9
+        specifier: ^5.12.10
+        version: 5.12.10
       fastify-type-provider-zod:
         specifier: ^7.0.0
-        version: 7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7)
+        version: 7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
       rimraf:
         specifier: ^6.1.5
         version: 6.1.5
@@ -1037,8 +1037,8 @@ packages:
       openapi-types: ^12.1.3
       zod: '>=4.1.5'
 
-  fastify@5.12.9:
-    resolution: {integrity: sha512-xyRcl5HTE58OhsiIVJv6spliW8tS8dRkBTrty6C39fFzFE2yx3hh1GFlEajmBTMzI9GPaPRw5M2p6iKy4c9PZg==}
+  fastify@5.12.10:
+    resolution: {integrity: sha512-ieKIElsU4FcDj/7IQ9y3WivB9MKY7z5c7g3MkKysqb+kW2aG5cQ9SPTY8DD7sM8uqWq1/PidFT/6GczhUZaaMg==}
 
   fastq@1.20.3:
     resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
@@ -1759,10 +1759,10 @@ snapshots:
       '@fastify/forwarded': 3.0.2
       ipaddr.js: 2.5.0
 
-  '@fastify/sse@0.6.4(fastify@5.12.9)':
+  '@fastify/sse@0.6.4(fastify@5.12.10)':
     dependencies:
       '@fastify/error': 4.2.0
-      fastify: 5.12.9
+      fastify: 5.12.10
       fastify-plugin: 6.0.1
 
   '@fastify/swagger@9.8.1':
@@ -1799,17 +1799,17 @@ snapshots:
       safe-stable-stringify: 3.0.1
       zod: 4.6.7
 
-  '@lokalise/fastify-api-contracts@9.0.0(@fastify/sse@0.6.4(fastify@5.12.9))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.9)(zod@4.6.7)':
+  '@lokalise/fastify-api-contracts@9.0.0(@fastify/sse@0.6.4(fastify@5.12.10))(@lokalise/api-contracts@9.0.2(zod@4.6.7))(fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7))(fastify@5.12.10)(zod@4.6.7)':
     dependencies:
       '@lokalise/api-contracts': 9.0.2(zod@4.6.7)
       '@lokalise/errors': 2.3.0(zod@4.6.7)
-      fastify: 5.12.9
-      fastify-type-provider-zod: 7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7)
+      fastify: 5.12.10
+      fastify-type-provider-zod: 7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
       light-my-request: 6.8.1
       negotiator: 1.1.0
       zod: 4.6.7
     optionalDependencies:
-      '@fastify/sse': 0.6.4(fastify@5.12.9)
+      '@fastify/sse': 0.6.4(fastify@5.12.10)
 
   '@lokalise/tsconfig@3.1.0': {}
 
@@ -2116,15 +2116,15 @@ snapshots:
 
   fastify-plugin@6.0.1: {}
 
-  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7):
+  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7):
     dependencies:
       '@fastify/error': 4.2.0
       '@fastify/swagger': 9.8.1
-      fastify: 5.12.9
+      fastify: 5.12.10
       openapi-types: 12.1.3
       zod: 4.6.7
 
-  fastify@5.12.9:
+  fastify@5.12.10:
     dependencies:
       '@fastify/ajv-compiler': 4.0.6
       '@fastify/error': 4.2.0
