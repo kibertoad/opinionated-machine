@@ -7,6 +7,7 @@ import {
   isJobQueueEnabled,
   isMessageQueueConsumerEnabled,
   isPeriodicJobEnabled,
+  isPgBossQueueManagerEnabled,
   resolveJobQueuesEnabled,
 } from './diConfigUtils.js'
 
@@ -40,6 +41,18 @@ export interface EnqueuedJobQueueManager {
 
 // this follows message-queue-toolkit conventions
 export interface DisposableDomainEventEmitter {
+  dispose(): Promise<void>
+}
+
+// this follows pg-boss-jobs-common conventions
+export interface DisposablePgBossQueueManager {
+  start(): Promise<void>
+  dispose(): Promise<void>
+}
+
+// this follows pg-boss-jobs-common conventions
+export interface DisposablePgBossProcessor {
+  start(): Promise<void>
   dispose(): Promise<void>
 }
 
@@ -207,35 +220,85 @@ export function asEnqueuedJobWorkerClass<T = object>(
   })
 }
 
+export type PgBossProcessorModuleOptions = {
+  queueId: string
+  diOptions: DependencyInjectionOptions
+}
+
 /**
  * Helper function to register a pg-boss job processor class with the DI container.
  * Handles asyncInit/asyncDispose lifecycle and enabled check based on diOptions.
  *
  * @example
  * ```typescript
- * enrichUserPresenceJob: asPgBossProcessorClass(EnrichUserPresenceJob, {
+ * sendEmailProcessor: asPgBossProcessorClass(SendEmailProcessor, {
+ *   queueId: 'send-email',
  *   diOptions,
- *   queueName: EnrichUserPresenceJob.QUEUE_ID,
  * }),
  * ```
  */
-export function asPgBossProcessorClass<T extends { start(): Promise<void>; stop(): Promise<void> }>(
+export function asPgBossProcessorClass<T extends DisposablePgBossProcessor>(
   Type: ClassValue<T>,
-  processorOptions: EnqueuedJobWorkerModuleOptions,
+  processorOptions: PgBossProcessorModuleOptions,
   opts?: BuildResolverOptions<T>,
 ): BuildResolver<T> & DisposableResolver<T> {
   return asClass(Type as unknown as Constructor<T>, {
+    // these follow pg-boss-jobs-common conventions
     asyncInit: 'start',
-    asyncInitPriority: 20, // Initialize after pgBoss (priority 10)
-    asyncDispose: 'stop',
-    // after message queue consumers (10), whose concurrent closes would otherwise overlap every stop
+    asyncInitPriority: 20, // after the pg-boss queue manager (10)
+    asyncDispose: 'dispose',
+    // after message queue consumers (10), whose concurrent closes would otherwise overlap every dispose,
+    // and before the pg-boss queue manager (20), which the batch in flight still needs
     asyncDisposePriority: 12,
     public: false,
 
     enabled: isEnqueuedJobWorkersEnabled(
       processorOptions.diOptions.enqueuedJobWorkersEnabled,
-      processorOptions.queueName,
+      processorOptions.queueId,
     ),
+    lifetime: 'SINGLETON',
+    ...opts,
+  })
+}
+
+/**
+ * Helper function to register a pg-boss queue manager factory with the DI container.
+ * It starts before the processors and is disposed after them. It is enabled when any job queue or any
+ * enqueued job worker is enabled, since processors run on the manager's pg-boss instance.
+ *
+ * @example
+ * ```typescript
+ * queueManager: asPgBossQueueManagerFunction(
+ *   ({ logger, errorReporter }) =>
+ *     new PgBossQueueManager(supportedQueues, { isTest, ownerName, pgBossOptions }, { logger, errorReporter }),
+ *   diOptions,
+ * ),
+ * ```
+ */
+export function asPgBossQueueManagerFunction<T extends DisposablePgBossQueueManager>(
+  fn: FunctionReturning<T>,
+  diOptions: DependencyInjectionOptions,
+  opts: BuildResolverOptions<T> & { public: false },
+): BuildResolver<T> & DisposableResolver<T>
+export function asPgBossQueueManagerFunction<T extends DisposablePgBossQueueManager>(
+  fn: FunctionReturning<T>,
+  diOptions: DependencyInjectionOptions,
+  opts?: BuildResolverOptions<T>,
+): PublicResolver<T>
+export function asPgBossQueueManagerFunction<T extends DisposablePgBossQueueManager>(
+  fn: FunctionReturning<T>,
+  diOptions: DependencyInjectionOptions,
+  opts?: BuildResolverOptions<T>,
+): BuildResolver<T> & DisposableResolver<T> {
+  return asFunction(fn, {
+    // these follow pg-boss-jobs-common conventions
+    asyncInit: 'start',
+    asyncDispose: 'dispose',
+    asyncInitPriority: 10, // before the pg-boss processors (20)
+    // after the pg-boss processors (12), which need pg-boss up to finish the batch in flight
+    asyncDisposePriority: 20,
+    public: true,
+    enabled: isPgBossQueueManagerEnabled(diOptions),
     lifetime: 'SINGLETON',
     ...opts,
   })

@@ -54,6 +54,13 @@ export const isJobQueueEnabled = (
   return false
 }
 
+/**
+ * Returns true if the pg-boss queue manager is needed: some job queue or some enqueued job worker is enabled.
+ * pg-boss runs one instance for both scheduling and processing, so processors need the manager too.
+ */
+export const isPgBossQueueManagerEnabled = (options: DependencyInjectionOptions): boolean =>
+  isAnyEnabled(options.jobQueuesEnabled) || isAnyEnabled(options.enqueuedJobWorkersEnabled)
+
 export const isMessageQueueConsumerEnabled = (
   messageQueueConsumersEnabled?: false | typeof ENABLE_ALL | string[],
   name?: string,
@@ -61,6 +68,9 @@ export const isMessageQueueConsumerEnabled = (
 
 export const isAnyMessageQueueConsumerEnabled = (options: DependencyInjectionOptions): boolean =>
   !!options.messageQueueConsumersEnabled
+
+const isAnyEnabled = (option: false | typeof ENABLE_ALL | string[] | undefined): boolean =>
+  option === ENABLE_ALL || (Array.isArray(option) && option.length > 0)
 
 const isEnabled = (
   option: false | typeof ENABLE_ALL | string[] | undefined,
