@@ -30,7 +30,7 @@
         "directory": "packages/opinionated-machine"
     },
     "dependencies": {
-        "@fastify/sse": "^0.6.4",
+        "@fastify/sse": "^0.7.0",
         "@lokalise/errors": "^2.3.0",
         "@lokalise/universal-ts-utils": "^4.13.0",
         "@opinionated-machine/sse-parser": "workspace:*",
