@@ -43,7 +43,7 @@
         "ioredis": "^6.2.0",
         "opinionated-machine": "workspace:*",
         "rimraf": "^6.1.5",
-        "typescript": "^5.9.3",
+        "typescript": "^7.1.2",
         "vitest": "^4.1.11"
     },
     "private": false,
