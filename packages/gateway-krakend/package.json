@@ -42,7 +42,7 @@
         "@lokalise/tsconfig": "^3.1.0",
         "@types/node": "^22.19.7",
         "opinionated-machine": "workspace:*",
-        "rimraf": "^6.1.5",
+        "rimraf": "^6.1.6",
         "typescript": "^7.1.2",
         "vitest": "^4.1.11"
     },
