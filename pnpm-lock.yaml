@@ -213,8 +213,8 @@ importers:
         specifier: workspace:*
         version: link:../opinionated-machine
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -244,8 +244,8 @@ importers:
         specifier: workspace:*
         version: link:../opinionated-machine
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -271,8 +271,8 @@ importers:
         specifier: workspace:*
         version: link:../opinionated-machine
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -341,8 +341,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0(@fastify/swagger@9.8.1)(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -372,8 +372,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -396,8 +396,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -426,8 +426,8 @@ importers:
         specifier: workspace:*
         version: link:../opinionated-machine
       rimraf:
-        specifier: ^6.1.5
-        version: 6.1.5
+        specifier: ^6.1.6
+        version: 6.1.6
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -629,8 +629,8 @@ packages:
   '@ioredis/commands@2.4.0':
     resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.9':
+    resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -1198,8 +1198,8 @@ packages:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
 
-  glob@15.0.5:
-    resolution: {integrity: sha512-mjC33OaVpvGP6fgQfG4IC/NdDnC50EgW0mTvOqMdW43l8UW7tU5iSUEhR8YgZ3z8lEiCCJKVocWcTmQgpnLIzw==}
+  glob@15.0.9:
+    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==}
     engines: {node: 20 || >=22}
 
   has-flag@4.0.0:
@@ -1365,8 +1365,8 @@ packages:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
 
-  minimatch@11.0.13:
-    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
+  minimatch@11.0.20:
+    resolution: {integrity: sha512-X7fy4MvfXcAfczUoo+PJm3HGgJQW6AeDXTjrfTSj3CQe7kWrSP34FataWix0jI5+nyhWFoLtnP9nuyKWjpOqhw==}
     engines: {node: 20 || >=22}
 
   ms@2.1.3:
@@ -1398,8 +1398,8 @@ packages:
   package-manager-detector@1.8.0:
     resolution: {integrity: sha512-yQA4H19AmPEoMUeavPMDIe1higySl/gH/yaQrkT/s07Qp+7pp2hYz30N3z2l5BkjVkF9Ow6o0wjJamm2y7Sn0A==}
 
-  path-scurry@4.1.2:
-    resolution: {integrity: sha512-oq4e9nNEdqaaFQVKfx2agcXj8kQbUq0R3dHXYuI5vOUfDKgCamsNKqvpeEaCTJa2MkYSvsfH9s2RH0CSIzoBug==}
+  path-scurry@4.1.4:
+    resolution: {integrity: sha512-BbWFe6YCp4XxBVXBsoZwkQWr+hvVJnfVQNIQ8uE1OqLklAdM2WMRtY4qrMQZHyLT7bQPrkoA4HZB7grXy9vCRw==}
     engines: {node: 20 || >=22}
 
   pathe@2.0.3:
@@ -1465,8 +1465,8 @@ packages:
   rfdc@1.4.1:
     resolution: {integrity: sha512-q1b3N5QkRUWUl7iyylaaj3kOpIT0N2i9MqIEQXP73GVsN9cw3fdx8X63cEmWhJGi2PPCF23Ijp7ktmd39rawIA==}
 
-  rimraf@6.1.5:
-    resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
+  rimraf@6.1.6:
+    resolution: {integrity: sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -1908,7 +1908,7 @@ snapshots:
 
   '@ioredis/commands@2.4.0': {}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
@@ -2361,10 +2361,10 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  glob@15.0.5:
+  glob@15.0.9:
     dependencies:
-      minimatch: 11.0.13
-      path-scurry: 4.1.2
+      minimatch: 11.0.20
+      path-scurry: 4.1.4
 
   has-flag@4.0.0: {}
 
@@ -2509,9 +2509,9 @@ snapshots:
       braces: 3.0.3
       picomatch: 2.3.2
 
-  minimatch@11.0.13:
+  minimatch@11.0.20:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
+      '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.0.12
 
   ms@2.1.3: {}
@@ -2532,7 +2532,7 @@ snapshots:
 
   package-manager-detector@1.8.0: {}
 
-  path-scurry@4.1.2: {}
+  path-scurry@4.1.4: {}
 
   pathe@2.0.3: {}
 
@@ -2588,9 +2588,9 @@ snapshots:
 
   rfdc@1.4.1: {}
 
-  rimraf@6.1.5:
+  rimraf@6.1.6:
     dependencies:
-      glob: 15.0.5
+      glob: 15.0.9
       package-json-from-dist: 1.0.1
 
   rolldown@1.1.5:

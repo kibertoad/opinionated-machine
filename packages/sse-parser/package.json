@@ -34,7 +34,7 @@
         "@biomejs/biome": "2.4.4",
         "@lokalise/biome-config": "^3.1.1",
         "@lokalise/tsconfig": "^3.1.0",
-        "rimraf": "^6.1.5",
+        "rimraf": "^6.1.6",
         "typescript": "^7.1.2",
         "vitest": "^4.1.11"
     },
