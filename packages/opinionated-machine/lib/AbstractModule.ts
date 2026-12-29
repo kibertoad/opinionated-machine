@@ -36,8 +36,9 @@ export type InferModuleDependencies<M extends AbstractModule> =
  * omitting non-public dependencies entirely.
  *
  * When a module is used as a secondary module, only resolvers marked with `public: true`
- * (i.e. those created via `asServiceClass`, `asUseCaseClass`, `asJobQueueClass`, or
- * `asEnqueuedJobQueueManagerFunction`) are exposed. Non-public resolvers are filtered out.
+ * (i.e. those created via `asServiceClass`, `asUseCaseClass`, `asJobQueueClass`,
+ * `asEnqueuedJobQueueManagerFunction`, or `asPgBossQueueManagerFunction`) are exposed. Non-public
+ * resolvers are filtered out.
  *
  * @example
  * ```typescript

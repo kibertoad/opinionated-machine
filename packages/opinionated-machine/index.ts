@@ -23,6 +23,7 @@ export {
   isJobQueueEnabled,
   isMessageQueueConsumerEnabled,
   isPeriodicJobEnabled,
+  isPgBossQueueManagerEnabled,
   resolveJobQueuesEnabled,
 } from './lib/diConfigUtils.js'
 export { isErrorLike } from './lib/errorUtils.js'

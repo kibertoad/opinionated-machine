@@ -5,6 +5,7 @@ import {
   isEnqueuedJobWorkersEnabled,
   isMessageQueueConsumerEnabled,
   isPeriodicJobEnabled,
+  isPgBossQueueManagerEnabled,
   resolveJobQueuesEnabled,
 } from '../lib/diConfigUtils.js'
 
@@ -115,6 +116,42 @@ describe('diConfigUtils', () => {
       expect(
         isAnyMessageQueueConsumerEnabled({ messageQueueConsumersEnabled: ['e1', 'e2'] }),
       ).toBeTruthy()
+    })
+  })
+
+  describe('isPgBossQueueManagerEnabled', () => {
+    it('returns true when jobQueuesEnabled is ENABLE_ALL', () => {
+      expect(isPgBossQueueManagerEnabled({ jobQueuesEnabled: ENABLE_ALL })).toBeTruthy()
+    })
+
+    it('returns true when enqueuedJobWorkersEnabled is ENABLE_ALL', () => {
+      expect(isPgBossQueueManagerEnabled({ enqueuedJobWorkersEnabled: ENABLE_ALL })).toBeTruthy()
+    })
+
+    it('returns true when jobQueuesEnabled is a non-empty array', () => {
+      expect(isPgBossQueueManagerEnabled({ jobQueuesEnabled: ['e1'] })).toBeTruthy()
+    })
+
+    it('returns true when only enqueuedJobWorkersEnabled is a non-empty array', () => {
+      expect(
+        isPgBossQueueManagerEnabled({ jobQueuesEnabled: false, enqueuedJobWorkersEnabled: ['e1'] }),
+      ).toBeTruthy()
+    })
+
+    it('returns false when both are empty arrays', () => {
+      expect(
+        isPgBossQueueManagerEnabled({ jobQueuesEnabled: [], enqueuedJobWorkersEnabled: [] }),
+      ).toBeFalsy()
+    })
+
+    it('returns false when both are false', () => {
+      expect(
+        isPgBossQueueManagerEnabled({ jobQueuesEnabled: false, enqueuedJobWorkersEnabled: false }),
+      ).toBeFalsy()
+    })
+
+    it('returns false when both are undefined', () => {
+      expect(isPgBossQueueManagerEnabled({})).toBeFalsy()
     })
   })
 })
